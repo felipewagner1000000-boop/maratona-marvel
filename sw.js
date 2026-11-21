@@ -3,10 +3,10 @@
    - trilha sonora (ost-1..6.m4a): baixa inteira em segundo plano na 1ª vez que toca e depois toca offline
    - fontes do Google escolhidas nas configurações: guardadas ao usar a 1ª vez e funcionam offline
    Os caches "mm-trilha" e "mm-fontes" não são apagados a cada versão, para não baixar de novo. */
-var C = "maratona-v202611160600";
-var F = ["./", "index.html", "style.min.css", "app.min.js", "data.js", "qr.js", "extras.min.js", "elenco.js", "elenco-doomsday.webp",
-  "robot3d.min.js", "robot3d.min.css", "robo.glb", "loja.min.js", "loja.min.css", "quizbot.min.js", "robo-extra.min.js", "robo-extra.min.css",
-  "icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "manifest.webmanifest"];
+var C = "maratona-v202611212100";
+var F = ["./", "index.html", "css/style.min.css", "js/app.min.js", "js/data.js", "js/qr.js", "js/extras.min.js", "js/elenco.js", "img/elenco-doomsday.webp",
+  "js/robot3d.min.js", "css/robot3d.min.css", "modelo3d/robo.glb", "js/loja.min.js", "css/loja.min.css", "js/quizbot.min.js", "js/robo-extra.min.js", "css/robo-extra.min.css",
+  "img/icon.png", "img/icon-192.png", "img/icon-512.png", "img/icon-maskable-512.png", "manifest.webmanifest"];
 var TRILHA = "mm-trilha", FONTES = "mm-fontes";
 var RE_OST = /\/ost-\d\.m4a$/;
 
