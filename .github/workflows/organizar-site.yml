@@ -1,0 +1,164 @@
+# Organiza o site em pastas (css/, js/, img/, audio/, modelo3d/, fonte/) e corrige todos os caminhos.
+# COMO USAR: no GitHub, Actions > "Organizar site em pastas" > Run workflow. Leva ~1 minuto.
+# Depois de rodar, pode apagar este arquivo (.github/workflows/organizar-site.yml).
+name: Organizar site em pastas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  organizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Criar o script de organização
+        run: |
+          cat > organizar-site.mjs <<'ORGANIZAR_SITE_FIM'
+          #!/usr/bin/env node
+          // Organiza o site Maratona Marvel em pastas e corrige TODOS os caminhos de uma vez.
+          //
+          //   antes (tudo solto na raiz)           depois
+          //   ───────────────────────────          ─────────────────────────────────────────
+          //   index.html sw.js manifest...         index.html · sw.js · manifest.webmanifest   (ficam na raiz)
+          //   style.min.css loja.min.css ...       css/        estilos
+          //   app.min.js elenco.js qr.js ...       js/         scripts
+          //   icon*.png elenco-doomsday.webp       img/        imagens
+          //   ost-1..6.m4a                         audio/      trilha sonora
+          //   robo.glb                             modelo3d/   modelo do robô 3D
+          //   app.js style.css loja.js ...         fonte/      fontes legíveis (não são carregados pelo site)
+          //
+          // Uso:   node organizar-site.mjs --simular      (só mostra o que faria)
+          //        node organizar-site.mjs                (aplica na pasta atual)
+          // Segurança: tudo é calculado antes de mexer em qualquer arquivo; se algum caminho esperado não for achado, nada é alterado.
+          // Seguro rodar de novo (se já estiver organizado, não faz nada). Sem dependências (só Node 18+).
+          import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+          import { join, dirname, resolve } from 'node:path';
+          import { fileURLToPath } from 'node:url';
+
+          const args = process.argv.slice(2);
+          const simular = args.includes('--simular');
+          const raiz = resolve(args.find(a => !a.startsWith('--')) || '.');
+          const R = (...p) => join(raiz, ...p);
+
+          const PASTAS = {
+            css: ['style.min.css', 'loja.min.css', 'robo-extra.min.css', 'robot3d.min.css'],
+            js: ['app.min.js', 'extras.min.js', 'elenco.js', 'data.js', 'qr.js', 'quizbot.min.js', 'robo-extra.min.js', 'loja.min.js', 'robot3d.min.js'],
+            img: ['icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'elenco-doomsday.webp', 'og-image.png'],
+            audio: [1, 2, 3, 4, 5, 6].map(n => `ost-${n}.m4a`),
+            modelo3d: ['robo.glb'],
+            fonte: ['style.css', 'app.js', 'loja.js', 'loja.css', 'robo-extra.js', 'robo-extra.css'],
+          };
+          const SERVIDOS = ['css', 'js', 'img', 'audio', 'modelo3d'];            // pastas cujos arquivos o site carrega
+          const destino = nome => { for (const [d, l] of Object.entries(PASTAS)) if (l.includes(nome)) return d; return null; };
+          const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+          const log = [], erros = [];
+          const reescreve = (arq, texto, regras) => {
+            let t = texto;
+            for (const { desc, de, para, obrigatoria = true } of regras) {
+              const n = (t.match(de) || []).length;
+              if (n) t = t.replace(de, para);
+              if (n) log.push(`  ${arq}: ${desc} (${n}x)`);
+              else if (obrigatoria) erros.push(`${arq}: não achei "${desc}"`);
+            }
+            return t;
+          };
+
+          /* ---- 1. o que existe e para onde vai ---- */
+          const moves = [];
+          for (const [pasta, lista] of Object.entries(PASTAS)) for (const nome of lista) {
+            if (existsSync(R(nome))) moves.push({ nome, pasta, de: R(nome), para: R(pasta, nome) });
+            else if (existsSync(R(pasta, nome))) { /* já está no lugar */ }
+            else log.push(`  (não encontrado, pulado) ${nome}`);
+          }
+          const jaOrganizado = moves.length === 0;
+
+          /* ---- 2. regras de reescrita (só nos arquivos que o site carrega) ---- */
+          const servidosPrefixados = SERVIDOS.flatMap(d => PASTAS[d].map(n => [n, `${d}/${n}`]));
+          const origemLeitura = (nome) => existsSync(R(nome)) ? R(nome) : (destino(nome) && existsSync(R(destino(nome), nome)) ? R(destino(nome), nome) : null);
+
+          /* regra geral: nome entre aspas (ou href="nome?v=1") vira pasta/nome */
+          const regrasGerais = (nomesUsados) => servidosPrefixados.filter(([n]) => nomesUsados.has(n)).map(([n, novo]) => ({
+            desc: `"${n}" -> "${novo}"`, obrigatoria: false,
+            de: new RegExp(`(["'])${esc(n)}(?=[?"'])`, 'g'), para: (_, q) => `${q}${novo}`,
+          }));
+          const nomes = new Set(servidosPrefixados.map(([n]) => n));
+
+          const alvos = [];   // { arq (relativo, depois de movido), orig (caminho lido), regras }
+          const alvo = (nomeArq, regras) => { const o = origemLeitura(nomeArq); if (o) alvos.push({ nome: nomeArq, orig: o, regras }); else log.push(`  (não encontrado, pulado) ${nomeArq}`); };
+
+          alvo('index.html', [
+            ...regrasGerais(nomes),
+            { desc: 'og-image (URL absoluta) -> img/', de: /(\/maratona-marvel\/)og-image\.png/g, para: '$1img/og-image.png', obrigatoria: false },
+          ].map(r => r));
+          alvo('sw.js', regrasGerais(nomes));
+          alvo('manifest.webmanifest', regrasGerais(nomes));
+          for (const n of PASTAS.js) {
+            if (n === 'app.min.js') alvo(n, [
+              ...regrasGerais(nomes),
+              { desc: 'trilha: "ost-N.m4a" -> audio/', de: /a\.src="ost-"\+\(i\+1\)\+"\.m4a"/g, para: 'a.src="audio/ost-"+(i+1)+".m4a"', obrigatoria: false },
+              { desc: 'aviso da trilha', de: /envie os arquivos ost-1\.m4a a ost-6\.m4a/g, para: 'envie os arquivos ost-1.m4a a ost-6.m4a para a pasta audio', obrigatoria: false },
+            ]);
+            else if (n === 'elenco.js') alvo(n, [...regrasGerais(nomes), { desc: 'comentário do pôster', de: /arquivo elenco-doomsday\.webp/g, para: 'arquivo img/elenco-doomsday.webp', obrigatoria: false }]);
+            else if (n === 'robot3d.min.js') alvo(n, [{ desc: 'robo.glb -> ../modelo3d/robo.glb', de: /(["'])robo\.glb(?=["'])/g, para: '$1../modelo3d/robo.glb', obrigatoria: false }]);
+            else if (n !== 'data.js' && n !== 'qr.js') alvo(n, regrasGerais(nomes));
+          }
+          for (const n of PASTAS.css) alvo(n, []);
+
+          /* ---- 3. calcula tudo em memória e confere ---- */
+          const novos = [];
+          for (const a of alvos) { const t = reescreve(a.nome, readFileSync(a.orig, 'utf8'), a.regras); novos.push({ ...a, texto: t }); }
+          // conferência: nada do que foi movido pode continuar citado "solto" nos arquivos principais
+          const solto = [];
+          for (const a of novos.filter(x => ['index.html', 'sw.js', 'manifest.webmanifest'].includes(x.nome))) {
+            for (const [n] of servidosPrefixados) if (new RegExp(`(["'])${esc(n)}(?=[?"'])`).test(a.texto) && (moves.some(m => m.nome === n) || !jaOrganizado)) solto.push(`${a.nome} ainda cita "${n}"`);
+          }
+          if (solto.length) erros.push(...solto);
+          // versão do cache (para os navegadores buscarem os caminhos novos)
+          const novaVersao = (() => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${p(d.getUTCHours())}${p(d.getUTCMinutes())}`; })();
+          let versaoAntiga = null;
+          for (const a of novos) if (a.nome === 'sw.js') { const m = a.texto.match(/maratona-v(\d{10,14})/); if (m) versaoAntiga = m[1]; }
+          if (versaoAntiga && !jaOrganizado) {
+            for (const a of novos) if (['sw.js', 'index.html'].includes(a.nome)) { const antes = a.texto; a.texto = a.texto.split(versaoAntiga).join(novaVersao); if (a.texto !== antes) log.push(`  ${a.nome}: versão do cache ${versaoAntiga} -> ${novaVersao}`); }
+          }
+
+          /* ---- 4. relatório e aplicação ---- */
+          console.log(`Pasta: ${raiz}`);
+          console.log(jaOrganizado ? '\nO site já parece organizado em pastas (nada para mover).' : `\nArquivos a mover (${moves.length}):`);
+          for (const m of moves) console.log(`  ${m.nome}  ->  ${m.pasta}/`);
+          console.log('\nCaminhos corrigidos:'); console.log(log.length ? log.join('\n') : '  (nenhum)');
+          if (erros.length) { console.error('\nERRO — nada foi alterado:\n  ' + erros.join('\n  ')); process.exit(1); }
+          if (simular) { console.log('\n(simulação: nenhum arquivo foi alterado)'); process.exit(0); }
+          if (jaOrganizado) process.exit(0);
+
+          for (const m of moves) { mkdirSync(dirname(m.para), { recursive: true }); renameSync(m.de, m.para); }
+          for (const a of novos) { const final = (destino(a.nome) && SERVIDOS.concat(['fonte']).includes(destino(a.nome))) ? R(destino(a.nome), a.nome) : R(a.nome); writeFileSync(final, a.texto); }
+          // este script e o fluxo de trabalho não precisam mais ficar no repositório
+          const eu = fileURLToPath(import.meta.url); if (dirname(eu) === raiz) rmSync(eu, { force: true });
+          console.log('\nPRONTO. Site organizado em pastas.');
+          ORGANIZAR_SITE_FIM
+
+      - name: Conferir o que será feito (simulação)
+        run: node organizar-site.mjs --simular
+
+      - name: Organizar de verdade
+        run: node organizar-site.mjs
+
+      - name: Guardar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "Nada para guardar (o site já estava organizado)." && exit 0
+          git commit -m "Organiza o site em pastas (css, js, img, audio, modelo3d, fonte)"
+          git push
