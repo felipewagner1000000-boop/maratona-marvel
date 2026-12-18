@@ -252,7 +252,8 @@ function apply(d,tr){if(!d)return;try{if(window.__r3dApply){window.__r3dApply(d,
 function applyAll(){[].forEach.call(document.querySelectorAll(".dm"),function(d){apply(d);});}
 /* ---- moedas ---- */
 function pop(t){var n=document.querySelectorAll(".lj-pop").length,e=document.createElement("div");e.className="lj-pop";e.setAttribute("role","status");e.style.marginTop=Math.min(n,3)*36+"px";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},1700);}
-function lbl(){var b=document.getElementById("hloja");if(b)b.innerHTML='<span class="hi">'+BAG+'</span><span class="hn">Lojinha</span><span class="hc">🪙 '+coins+'</span>';var c=document.getElementById("ljc");if(c)c.textContent="🪙 "+coins;}
+function lbl(){var b=document.getElementById("hloja");if(b)b.innerHTML='<span class="hi">'+BAG+'</span><span class="hn">Lojinha</span><span class="hc">🪙 '+coins+'</span>';var c=document.getElementById("ljc");if(c)c.textContent="🪙 "+coins;try{window.dispatchEvent(new Event("mr-saldo"));}catch(e){}}
+window.__lojaSaldo=function(){return coins;};
 /* ÚNICO ponto onde moedas entram e saem: atualiza o saldo, guarda no histórico (últimas HMAX movimentações) e redesenha. */
 function reg(d,why){hist.push([Date.now(),d,String(why||"").slice(0,60),coins]);if(hist.length>HMAX)hist=hist.slice(-HMAX);s(KH,hist);}
 function ganhar(n,why,quiet){n=Math.floor(+n)||0;if(n<=0)return;coins=Math.min(MAXC,coins+n);s(KC,coins);reg(n,why);lbl();if(!quiet)pop("+"+n+" 🪙");}
@@ -264,7 +265,7 @@ function party(t){try{if(window.mkHop)window.mkHop();var md=document.documentEle
 window.__lojaParty=party;
 function reward(kind,k,v,each,msg){if(!gan)return;try{var cur=Object.keys(JSON.parse(v)||{}),have=gan[kind]||[],nw=cur.filter(function(x){return have.indexOf(x)<0;});
   if(!nw.length)return;gan[kind]=have.concat(nw);s(KG,gan);if(nw.length<=2){ganhar(each*nw.length,kind==="f"?"Filme assistido":"Conquista");party(msg);}}catch(e){}}
-try{var _s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){var old=0;if(k==="maratona-quiz"){try{old=parseInt(this.getItem(k)||"0",10)||0;}catch(e){}}
+try{var _s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(window.__mrRestaurando)return _s.call(this,k,v);var old=0;if(k==="maratona-quiz"){try{old=parseInt(this.getItem(k)||"0",10)||0;}catch(e){}}
   var r=_s.call(this,k,v);
   if(k==="maratona-quiz"&&(parseInt(v,10)||0)-old===1){ganhar(PER,"Quiz: resposta certa");missao();try{window.dispatchEvent(new Event("mr-quiz-ok"));}catch(e){}}
   else if(k==="maratona-marvel"){reward("f",k,v,3,"Mais um filme! 🎬 +3 🪙");marco(v);}
@@ -276,11 +277,32 @@ function hoje(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.get
 var dia=g(KD,null),miss=g(KM,null),wayOpen=false;
 function bonusDiario(){var t=hoje(0);if(dia&&dia.d===t)return;var st=dia&&dia.d===hoje(-1)?(dia.s||0)+1:1,b=Math.min(5+(st-1)*3,20);dia={d:t,s:st};s(KD,dia);ganhar(b,"Bônus diário (dia "+st+")",1);pop("🔥 Dia "+st+" seguido: +"+b+" 🪙");}
 function missaoHoje(){var t=hoje(0);if(!miss||miss.d!==t){miss={d:t,n:0,ok:0};s(KM,miss);}return miss;}
-function missao(){var q=missaoHoje();q.n++;s(KM,q);if(q.n>=META&&!q.ok){q.ok=1;s(KM,q);setTimeout(function(){ganhar(MPREMIO,"Missão do dia",1);pop("🎯 Missão do dia! +"+MPREMIO+" 🪙");party("Missão cumprida! 🎯");},900);}}
-function marco(v){try{var n=Object.keys(JSON.parse(v)||{}).length,mk=Math.floor(n/5)*5,pd=g(KK,null);if(pd==null){s(KK,mk);return;}if(mk>pd){var q=(mk-pd)/5;s(KK,mk);if(q<=2)setTimeout(function(){ganhar(10*q,"Marco: "+mk+" filmes",1);pop("🏁 "+mk+" filmes! +"+10*q+" 🪙");},900);}}catch(e){}}
+function missao(){var q=missaoHoje();q.n++;s(KM,q);if(q.n>=META&&!q.ok){q.ok=1;s(KM,q);ganhar(MPREMIO,"Missão do dia",1);setTimeout(function(){pop("🎯 Missão do dia! +"+MPREMIO+" 🪙");party("Missão cumprida! 🎯");},900);}lbl();}
+window.__lojaMissao=function(){var q=missaoHoje();return {n:q.n,meta:META,ok:!!q.ok,premio:MPREMIO};};
+function marco(v){try{var n=Object.keys(JSON.parse(v)||{}).length,mk=Math.floor(n/5)*5,pd=g(KK,null);if(pd==null){s(KK,mk);return;}if(mk>pd){var q=(mk-pd)/5;s(KK,mk);if(q<=2){ganhar(10*q,"Marco: "+mk+" filmes",1);setTimeout(function(){pop("🏁 "+mk+" filmes! +"+10*q+" 🪙");},900);}}}catch(e){}}
 function caixa(){if(coins<BOXP){pop("Faltam "+(BOXP-coins)+" 🪙");return null;}var pool=IT.filter(function(x){return !own[x.id];});if(!pool.length){pop("Você já tem tudo! 🎉");return null;}
   var tot=0,i;pool.forEach(function(x){tot+=PESO[x.r||1]||1;});var q=Math.random()*tot,it=pool[0];for(i=0;i<pool.length;i++){q-=PESO[pool[i].r||1]||1;if(q<=0){it=pool[i];break;}}
   gastar(BOXP,"Caixa surpresa: "+it.n);own[it.id]=1;eq[it.slot]=it.id;tr=null;s(KO,own);s(KE,eq);return it;}
+
+/* ---- Etapa 3: missões, próximas recompensas e histórico (só leitura; não mexem em regras nem valores) ---- */
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
+var histOpen=false;
+function barra(n,t){var p=t>0?Math.max(0,Math.min(100,Math.round(n/t*100))):0;return '<div class="ljb"><i style="width:'+p+'%"></i></div>';}
+function linhaMis(ok,txt,n,t,rw){return '<div class="ljr'+(ok?' ok':'')+'"><span>'+(ok?'✅ ':'⬜ ')+txt+'</span><b>'+Math.min(n,t)+'/'+t+'</b><small>'+rw+'</small>'+barra(Math.min(n,t),t)+'</div>';}
+function blocoMissoes(){var mq=missaoHoje(),h='<div class="ljnx"><h4>🎯 Missões de hoje</h4>';
+  try{var am=window.__mrMissoes?window.__mrMissoes():[];am.forEach(function(m){h+=linhaMis(m.ok,esc(m.t),m.n,m.g,esc(m.r));});}catch(e){}
+  h+=linhaMis(!!mq.ok,'Acertar '+META+' no quiz',mq.n,META,'+'+MPREMIO+' 🪙');
+  var nf=keysOf("maratona-marvel").length,mk=nf%5,st=dia?dia.s:1,amanha=Math.min(5+st*3,20);
+  h+='<h4>🏁 Próximas recompensas</h4>'+linhaMis(false,'Próximo marco de filmes ('+(nf-mk+5)+')',mk,5,'+10 🪙');
+  h+='<div class="ljr"><span>🔥 Amanhã, ao abrir o app (dia '+(st+1)+')</span><small>+'+amanha+' 🪙</small></div>';
+  h+='<div class="ljr'+(coins>=BOXP?' ok':'')+'"><span>🎁 Caixa surpresa</span><b>'+Math.min(coins,BOXP)+'/'+BOXP+'</b><small>🪙</small>'+barra(Math.min(coins,BOXP),BOXP)+'</div></div>';
+  return h;}
+function pad(n){return ("0"+n).slice(-2);}
+function blocoHist(){var a=hist.slice().reverse(),h='<details class="lway lhist"'+(histOpen?' open':'')+'><summary>📜 Histórico de moedas (últimas '+HMAX+')</summary>';
+  if(!a.length)return h+'<p class="ljhv">Ainda não há movimentações.</p></details>';
+  h+='<ul class="ljh">';a.forEach(function(x){var d=new Date(+x[0]),v=Math.floor(+x[1])||0;
+    h+='<li class="'+(v<0?'neg':'pos')+'"><span class="ljd">'+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'</span><span class="ljm">'+esc(x[2])+'</span><b>'+(v>0?'+':'')+v+'</b><small>saldo '+(Math.floor(+x[3])||0)+'</small></li>';});
+  return h+'</ul><p class="ljhv">Saldo atual: <b>🪙 '+coins+'</b></p></details>';}
 /* ---- imagem para compartilhar (desenho 2D do robô vestido) ---- */
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function pg(c,pts,f){c.beginPath();pts.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);});c.closePath();c.fillStyle=f;c.fill();}
@@ -384,7 +406,9 @@ function render(){
   h+='<div class="lcol"><div class="lbar"><i style="width:'+pc+'%"></i></div><span>Coleção '+mine+'/'+tot+'</span></div>';
   var mq=missaoHoje(),sq=dia?dia.s:1;
   h+='<div class="lchips"><span class="lch">🔥 Dia '+sq+'</span><span class="lch'+(mq.ok?' ok':'')+'">🎯 '+(mq.ok?'Missão feita':'Quiz hoje '+Math.min(mq.n,META)+'/'+META+' (+'+MPREMIO+' 🪙)')+'</span></div>';
+  h+=blocoMissoes();
   h+='<details class="lway"'+(wayOpen?' open':'')+'><summary>Como ganhar moedas 🪙</summary><ul><li>🧠 +'+PER+' por resposta certa no quiz</li><li>🎬 +3 por filme marcado como visto</li><li>🏁 +10 a cada 5 filmes vistos</li><li>🏆 +15 por conquista nova</li><li>🎯 +'+MPREMIO+' ao acertar '+META+' no quiz no mesmo dia</li><li>🔥 +5 a +20 por dia ao abrir o app (quanto mais dias seguidos, mais moedas)</li></ul></details>';
+  h+=blocoHist();
   h+='<button type="button" class="lbox'+(coins<BOXP?' off':'')+'" data-a="box"><b>🎁 Caixa surpresa</b><span>🪙 '+BOXP+'</span><small>Um item aleatório que você ainda não tem. Pode vir até Mítico!</small></button>';
   h+='<p class="lhint">Toque no cartão para <b>provar</b> antes de comprar.</p>';
   h+='<div class="llooks" role="group" aria-label="Looks salvos">';[0,1,2].forEach(function(i){h+=lk[i]?'<span class="llk"><button type="button" data-a="lk" data-n="'+i+'">🎭 Look '+(i+1)+'</button><button type="button" class="llx" data-a="lkx" data-n="'+i+'" aria-label="Apagar look '+(i+1)+'">✕</button></span>':'<button type="button" class="llk e" data-a="lk" data-n="'+i+'">💾 Salvar look '+(i+1)+'</button>';});h+='<button type="button" class="llk" data-a="dice">🎲 Sortear look</button></div>';
@@ -437,7 +461,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
   else if(a==="clr"){eq={};s(KE,eq);}
   else if(a==="share"){share();return;}
   applyAll();var y=m.scrollTop;render();m.scrollTop=y;lbl();});
-document.addEventListener("toggle",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("lway"))wayOpen=t.open;},true);
+document.addEventListener("toggle",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("lway")){if(t.classList.contains("lhist"))histOpen=t.open;else wayOpen=t.open;}},true);
 document.addEventListener("keydown",function(e){if(!m||m.hidden)return;if(e.key==="Escape"){close();return;}if(e.key!=="Tab")return;var f=[].filter.call(m.querySelectorAll("button,summary"),function(x){return !x.disabled&&x.offsetParent!==null;});if(!f.length)return;var a0=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a0||!m.contains(document.activeElement))){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a0.focus();}});
 /* ---- botão na tela inicial ---- */
 function btn(){var go=document.getElementById("hgo");if(!go||document.getElementById("hloja"))return;var b=document.createElement("button");b.type="button";b.id="hloja";go.parentNode.insertBefore(b,go.nextSibling);lbl();}
