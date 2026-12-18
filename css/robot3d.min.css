@@ -1,5 +1,1 @@
-/* Robô 3D (GLB): o canvas do modelo ocupa o .dm e as camadas HTML antigas ficam escondidas (só depois que o 3D carregou) */
-.dm .r3d{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:2;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-html.r3d-ok .dm>*:not(.r3d){display:none!important}
-html.r3d-ok .dm{width:100px;height:128px}
-html.r3d-ok .lp .dm{width:150px;height:176px}
+.dm .r3d{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:2;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}html.r3d-ok .dm>*:not(.r3d){display:none!important}html.r3d-ok .dm{width:100px;height:128px}html.r3d-ok .lp .dm{width:150px;height:176px}
