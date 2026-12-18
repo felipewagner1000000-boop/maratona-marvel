@@ -4,6 +4,11 @@ var KC="maratona-moedas",KO="maratona-loja-itens",KE="maratona-loja-eq",PER=5;
 function g(k,f){try{var v=localStorage.getItem(k);return v==null?f:JSON.parse(v);}catch(e){return f;}}
 function s(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var coins=+g(KC,0)||0,own=g(KO,{}),eq=g(KE,{});
+/* dados guardados: se algo estiver com tipo errado (arquivo editado/corrompido), volta ao padrão em vez de quebrar a tela */
+var MAXC=9999999,KH="maratona-loja-hist",HMAX=100,hist=g(KH,[]);
+if(!isFinite(coins)||coins<0)coins=0;coins=Math.min(MAXC,Math.floor(coins));
+function objPuro(o){return !!o&&typeof o==="object"&&!Array.isArray(o);}
+if(!objPuro(own))own={};if(!objPuro(eq))eq={};if(!Array.isArray(hist))hist=[];
 /* ---- itens: cada um monta camadas 3D dentro da cabeça (.rh) ou do tronco (.rt) ----
    r = raridade (1 comum, 2 raro, 3 épico, 4 lendário). Classes de animação: ljs brilho, ljg pulso, ljf flutua,
    ljwL/ljwR asas, ljc capa, lje orelha, ljspin giro. Tudo some com "noanim"/"eco" (ver loja.css). */
@@ -248,16 +253,20 @@ function applyAll(){[].forEach.call(document.querySelectorAll(".dm"),function(d)
 /* ---- moedas ---- */
 function pop(t){var n=document.querySelectorAll(".lj-pop").length,e=document.createElement("div");e.className="lj-pop";e.setAttribute("role","status");e.style.marginTop=Math.min(n,3)*36+"px";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},1700);}
 function lbl(){var b=document.getElementById("hloja");if(b)b.innerHTML='<span class="hi">'+BAG+'</span><span class="hn">Lojinha</span><span class="hc">🪙 '+coins+'</span>';var c=document.getElementById("ljc");if(c)c.textContent="🪙 "+coins;}
-function add(n){coins+=n;s(KC,coins);lbl();pop("+"+n+" 🪙");}
+/* ÚNICO ponto onde moedas entram e saem: atualiza o saldo, guarda no histórico (últimas HMAX movimentações) e redesenha. */
+function reg(d,why){hist.push([Date.now(),d,String(why||"").slice(0,60),coins]);if(hist.length>HMAX)hist=hist.slice(-HMAX);s(KH,hist);}
+function ganhar(n,why,quiet){n=Math.floor(+n)||0;if(n<=0)return;coins=Math.min(MAXC,coins+n);s(KC,coins);reg(n,why);lbl();if(!quiet)pop("+"+n+" 🪙");}
+function gastar(n,why){n=Math.floor(+n)||0;if(n<=0)return;coins=Math.max(0,coins-n);s(KC,coins);reg(-n,why);lbl();}
+window.__lojaHistorico=function(){return hist.slice();};   /* só leitura: [[data, valor, motivo, saldo depois], ...] */
 var KG="maratona-loja-ganhos",gan=g(KG,null);
 function keysOf(k){try{return Object.keys(JSON.parse(localStorage.getItem(k)||"{}")||{});}catch(e){return [];}}
 function party(t){try{if(window.mkHop)window.mkHop();var md=document.documentElement.getAttribute("data-rfala");if(window.MR_SAY&&md!=="mudo")window.MR_SAY(t,2400);}catch(e){}}
 window.__lojaParty=party;
 function reward(kind,k,v,each,msg){if(!gan)return;try{var cur=Object.keys(JSON.parse(v)||{}),have=gan[kind]||[],nw=cur.filter(function(x){return have.indexOf(x)<0;});
-  if(!nw.length)return;gan[kind]=have.concat(nw);s(KG,gan);if(nw.length<=2){add(each*nw.length);party(msg);}}catch(e){}}
+  if(!nw.length)return;gan[kind]=have.concat(nw);s(KG,gan);if(nw.length<=2){ganhar(each*nw.length,kind==="f"?"Filme assistido":"Conquista");party(msg);}}catch(e){}}
 try{var _s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){var old=0;if(k==="maratona-quiz"){try{old=parseInt(this.getItem(k)||"0",10)||0;}catch(e){}}
   var r=_s.call(this,k,v);
-  if(k==="maratona-quiz"&&(parseInt(v,10)||0)-old===1){add(PER);missao();try{window.dispatchEvent(new Event("mr-quiz-ok"));}catch(e){}}
+  if(k==="maratona-quiz"&&(parseInt(v,10)||0)-old===1){ganhar(PER,"Quiz: resposta certa");missao();try{window.dispatchEvent(new Event("mr-quiz-ok"));}catch(e){}}
   else if(k==="maratona-marvel"){reward("f",k,v,3,"Mais um filme! 🎬 +3 🪙");marco(v);}
   else if(k==="maratona-conq")reward("c",k,v,15,"Conquista nova! 🏆 +15 🪙");
   return r;};}catch(e){}
@@ -265,13 +274,13 @@ try{var _s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){var
 var KD="maratona-loja-dia",KM="maratona-loja-miss",KK="maratona-loja-marco",META=5,MPREMIO=15,BOXP=60,PESO={1:50,2:30,3:14,4:5,5:1};
 function hoje(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
 var dia=g(KD,null),miss=g(KM,null),wayOpen=false;
-function bonusDiario(){var t=hoje(0);if(dia&&dia.d===t)return;var st=dia&&dia.d===hoje(-1)?(dia.s||0)+1:1,b=Math.min(5+(st-1)*3,20);dia={d:t,s:st};s(KD,dia);coins+=b;s(KC,coins);lbl();pop("🔥 Dia "+st+" seguido: +"+b+" 🪙");}
+function bonusDiario(){var t=hoje(0);if(dia&&dia.d===t)return;var st=dia&&dia.d===hoje(-1)?(dia.s||0)+1:1,b=Math.min(5+(st-1)*3,20);dia={d:t,s:st};s(KD,dia);ganhar(b,"Bônus diário (dia "+st+")",1);pop("🔥 Dia "+st+" seguido: +"+b+" 🪙");}
 function missaoHoje(){var t=hoje(0);if(!miss||miss.d!==t){miss={d:t,n:0,ok:0};s(KM,miss);}return miss;}
-function missao(){var q=missaoHoje();q.n++;s(KM,q);if(q.n>=META&&!q.ok){q.ok=1;s(KM,q);setTimeout(function(){coins+=MPREMIO;s(KC,coins);lbl();pop("🎯 Missão do dia! +"+MPREMIO+" 🪙");party("Missão cumprida! 🎯");},900);}}
-function marco(v){try{var n=Object.keys(JSON.parse(v)||{}).length,mk=Math.floor(n/5)*5,pd=g(KK,null);if(pd==null){s(KK,mk);return;}if(mk>pd){var q=(mk-pd)/5;s(KK,mk);if(q<=2)setTimeout(function(){coins+=10*q;s(KC,coins);lbl();pop("🏁 "+mk+" filmes! +"+10*q+" 🪙");},900);}}catch(e){}}
+function missao(){var q=missaoHoje();q.n++;s(KM,q);if(q.n>=META&&!q.ok){q.ok=1;s(KM,q);setTimeout(function(){ganhar(MPREMIO,"Missão do dia",1);pop("🎯 Missão do dia! +"+MPREMIO+" 🪙");party("Missão cumprida! 🎯");},900);}}
+function marco(v){try{var n=Object.keys(JSON.parse(v)||{}).length,mk=Math.floor(n/5)*5,pd=g(KK,null);if(pd==null){s(KK,mk);return;}if(mk>pd){var q=(mk-pd)/5;s(KK,mk);if(q<=2)setTimeout(function(){ganhar(10*q,"Marco: "+mk+" filmes",1);pop("🏁 "+mk+" filmes! +"+10*q+" 🪙");},900);}}catch(e){}}
 function caixa(){if(coins<BOXP){pop("Faltam "+(BOXP-coins)+" 🪙");return null;}var pool=IT.filter(function(x){return !own[x.id];});if(!pool.length){pop("Você já tem tudo! 🎉");return null;}
   var tot=0,i;pool.forEach(function(x){tot+=PESO[x.r||1]||1;});var q=Math.random()*tot,it=pool[0];for(i=0;i<pool.length;i++){q-=PESO[pool[i].r||1]||1;if(q<=0){it=pool[i];break;}}
-  coins-=BOXP;own[it.id]=1;eq[it.slot]=it.id;tr=null;s(KC,coins);s(KO,own);s(KE,eq);return it;}
+  gastar(BOXP,"Caixa surpresa: "+it.n);own[it.id]=1;eq[it.slot]=it.id;tr=null;s(KO,own);s(KE,eq);return it;}
 /* ---- imagem para compartilhar (desenho 2D do robô vestido) ---- */
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function pg(c,pts,f){c.beginPath();pts.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);});c.closePath();c.fillStyle=f;c.fill();}
@@ -420,7 +429,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
   if(a==="untry"){tr=null;var y1=m.scrollTop;render();m.scrollTop=y1;return;}
   if(a==="spin"){spin=spin?0:1;if(spin)autoSpin();else{cancelAnimationFrame(spRaf);setA(0);}return;}
   if(a==="box"){var w=caixa();if(!w)return;party((w.r>=5?"MÍTICO! 🔥 ":w.r===4?"LENDÁRIO! 👑 ":w.r===3?"ÉPICO! 💜 ":"Olha o que veio! 🎁 ")+"✨");pop("🎁 "+w.i+" "+w.n);applyAll();var y3=m.scrollTop;render();m.scrollTop=y3;lbl();burst();if(spin)autoSpin();return;}
-  if(a==="buy"&&it){if(coins<it.p){pop("Faltam "+(it.p-coins)+" 🪙");return;}if(it.p>=150&&ask!==it.id){ask=it.id;var yq=m.scrollTop;render();m.scrollTop=yq;return;}ask=null;coins-=it.p;own[it.id]=1;eq[it.slot]=it.id;tr=null;s(KC,coins);s(KO,own);s(KE,eq);party((it.r>=5?"MÍTICO! 🔥 ":it.r===4?"LENDÁRIO! 👑 ":it.r===3?"ÉPICO! 💜 ":"Ficou demais! ")+"✨");applyAll();var y2=m.scrollTop;render();m.scrollTop=y2;lbl();burst();if(spin)autoSpin();return;}
+  if(a==="buy"&&it){if(coins<it.p){pop("Faltam "+(it.p-coins)+" 🪙");return;}if(it.p>=150&&ask!==it.id){ask=it.id;var yq=m.scrollTop;render();m.scrollTop=yq;return;}ask=null;gastar(it.p,"Compra: "+it.n);own[it.id]=1;eq[it.slot]=it.id;tr=null;s(KO,own);s(KE,eq);party((it.r>=5?"MÍTICO! 🔥 ":it.r===4?"LENDÁRIO! 👑 ":it.r===3?"ÉPICO! 💜 ":"Ficou demais! ")+"✨");applyAll();var y2=m.scrollTop;render();m.scrollTop=y2;lbl();burst();if(spin)autoSpin();return;}
   else if(a==="eq"&&it){if(eq[it.slot]===it.id)delete eq[it.slot];else eq[it.slot]=it.id;s(KE,eq);}
   else if(a==="lk"){var i2=+b.getAttribute("data-n");if(lk[i2]){var L2=lk[i2];eq={};Object.keys(L2).forEach(function(k){if(own[L2[k]])eq[k]=L2[k];});s(KE,eq);pop("🎭 Look "+(i2+1)+" aplicado");}else{if(!Object.keys(eq).length){pop("Equipe algo antes de salvar 🎩");return;}lk[i2]=Object.assign({},eq);s(KL,lk);pop("💾 Look "+(i2+1)+" salvo");}}
   else if(a==="lkx"){lk[+b.getAttribute("data-n")]=null;s(KL,lk);}
@@ -433,11 +442,25 @@ document.addEventListener("keydown",function(e){if(!m||m.hidden)return;if(e.key=
 /* ---- botão na tela inicial ---- */
 function btn(){var go=document.getElementById("hgo");if(!go||document.getElementById("hloja"))return;var b=document.createElement("button");b.type="button";b.id="hloja";go.parentNode.insertBefore(b,go.nextSibling);lbl();}
 /* backup/restauração do app inclui a lojinha */
-window.__lojaExport=function(){return {c:coins,o:own,e:eq,d:dia,q:miss,k:g(KK,null),l:lk};};
-window.__lojaImport=function(o){if(!o)return;coins=+o.c||0;own=o.o||{};eq=o.e||{};if(o.d){dia=o.d;s(KD,dia);}if(o.q){miss=o.q;s(KM,miss);}if(o.k!=null)s(KK,o.k);if(Array.isArray(o.l)){lk=o.l;s(KL,lk);}s(KC,coins);s(KO,own);s(KE,eq);applyAll();lbl();};
+window.__lojaExport=function(){return {c:coins,o:own,e:eq,d:dia,q:miss,k:g(KK,null),l:lk,g:gan,h:hist};};
+/* restaurar: valida tudo o que vem do arquivo (tipos, ids que existem, limites); o que for inválido é ignorado, nunca quebra a lojinha */
+function nIn(v,a,b){v=Math.floor(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):a;}
+function idOk(id){return typeof id==="string"&&!!find(id);}
+function limpaPosse(o){var r={};if(objPuro(o))Object.keys(o).forEach(function(k){if(idOk(k)&&o[k])r[k]=1;});return r;}
+function limpaEq(e,posse){var r={};if(objPuro(e))SL.forEach(function(sl){var id=e[sl[0]];if(idOk(id)&&find(id).slot===sl[0]&&(!posse||posse[id]))r[sl[0]]=id;});return r;}
+function limpaLista(a){return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x.length<=80;}).slice(0,500):[];}
+window.__lojaImport=function(o){if(!objPuro(o))return;
+  coins=nIn(o.c,0,MAXC);own=limpaPosse(o.o);eq=limpaEq(o.e,own);
+  if(objPuro(o.d)&&/^\d{4}-\d\d-\d\d$/.test(o.d.d)){dia={d:o.d.d,s:nIn(o.d.s,1,9999)};s(KD,dia);}
+  if(objPuro(o.q)&&/^\d{4}-\d\d-\d\d$/.test(o.q.d)){miss={d:o.q.d,n:nIn(o.q.n,0,9999),ok:o.q.ok?1:0};s(KM,miss);}
+  if(o.k!=null){s(KK,nIn(o.k,0,9999));}
+  if(Array.isArray(o.l)){lk=[0,1,2].map(function(i){var L=limpaEq(o.l[i],null);return Object.keys(L).length?L:null;});s(KL,lk);}
+  if(objPuro(o.g)){gan={f:limpaLista(o.g.f),c:limpaLista(o.g.c)};s(KG,gan);}
+  if(Array.isArray(o.h)){hist=o.h.filter(function(x){return Array.isArray(x)&&x.length===4&&isFinite(+x[0])&&isFinite(+x[1])&&typeof x[2]==="string"&&isFinite(+x[3]);}).slice(-HMAX).map(function(x){return [+x[0],Math.floor(+x[1]),x[2].slice(0,60),Math.floor(+x[3])];});s(KH,hist);}
+  s(KC,coins);s(KO,own);s(KE,eq);applyAll();lbl();};
 function init(){if(!gan){gan={f:keysOf("maratona-marvel"),c:keysOf("maratona-conq")};s(KG,gan);}
   var wel=g("maratona-loja-bonus",null)==null;marco(localStorage.getItem("maratona-marvel")||"{}");missaoHoje();setTimeout(bonusDiario,wel?3400:1800);
-  if(wel){s("maratona-loja-bonus",1);coins+=30;s(KC,coins);setTimeout(function(){pop("+30 🪙 de boas-vindas");lbl();},1500);}}
+  if(wel){s("maratona-loja-bonus",1);ganhar(30,"Boas-vindas",1);setTimeout(function(){pop("+30 🪙 de boas-vindas");lbl();},1500);}}
 function start(){init();btn();applyAll();setTimeout(applyAll,1500);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
