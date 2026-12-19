@@ -5,7 +5,7 @@
    - arquivos PESADOS que quase não mudam (robô 3D, sons, imagem do elenco): cache próprio "mm-pesados-N"; uma atualização do app NÃO baixa de novo.
      Se um deles mudar de verdade (ex.: novo robo.glb), suba o número em PESADOS.
    Os caches "mm-trilha", "mm-fontes" e "mm-pesados-N" não são apagados a cada versão, para não baixar de novo. */
-var C = "maratona-v202612180945";
+var C = "maratona-v202612182300";
 var F = ["./", "index.html", "css/style.min.css", "js/app.min.js", "js/data.js", "js/qr.js", "js/extras.min.js", "js/elenco.js", "img/elenco-doomsday.webp",
   "js/robot3d.min.js", "css/robot3d.min.css", "modelo3d/robo.glb", "js/loja.min.js", "css/loja.min.css", "js/quizbot.min.js", "js/robo-extra.min.js", "css/polimento.css", "js/cartoes.js", "js/polimento.js", "css/robo-extra.min.css",
   "img/icon.png", "img/icon-192.png", "img/icon-512.png", "img/icon-maskable-512.png", "manifest.webmanifest"];
