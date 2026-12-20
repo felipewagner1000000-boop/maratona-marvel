@@ -1,0 +1,20 @@
+# Maratona Marvel - arquivos que NAO devem ir para o GitHub
+# (so afeta arquivos novos; os que ja estao no repositorio continuam la)
+
+# ferramentas de desenvolvimento (npm install)
+node_modules/
+
+# pasta temporaria que o deploy monta
+_site/
+
+# logs e temporarios de teste
+*.log
+npm-debug.log*
+__pycache__/
+*.pyc
+
+# lixo de sistema e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
