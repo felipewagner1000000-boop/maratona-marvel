@@ -1,31 +1,51 @@
 # Maratona Marvel
 
-Checklist da maratona Marvel rumo a *Vingadores: Doutor Destino* (17/12/2026). Site estático, sem servidor, funciona offline (PWA).
+Checklist da maratona Marvel rumo a *Vingadores: Doutor Destino* (17/12/2026). Site estático (PWA), sem servidor, que funciona offline depois da primeira visita.
+Publicado com GitHub Pages: `felipewagner1000000-boop.github.io/maratona-marvel`.
 
-## Arquivos (todos na raiz, para subir fácil pelo celular)
+## O que o app tem
 
-| Arquivo | Para que serve |
+- **Lista** de filmes e séries com marcação de "já vi", favoritos, filtros, ordenação, "Estou assistindo" e ordem cronológica.
+- **Missão** de ver tudo antes da estreia, com ritmo, previsão, horas e sequência.
+- **Agora** ("O que assistir agora?"), **Quiz dos filmes**, **Conquistas** e níveis.
+- **Lojinha do robô**: moedas, missões de hoje, histórico de moedas, acessórios, looks e caixa surpresa.
+- **Robô 3D** e papel de parede animado.
+- **Extras**: plano semanal, sessão de hoje, linha do tempo 3D, elenco de Doomsday, imagem para compartilhar, lembrete, backup do progresso.
+- **Personalização**: cores do tema, fonte, som e vibração, robô.
+- **Trilha sonora** com 6 faixas (`audio/ost-1.m4a` a `audio/ost-6.m4a`).
+- **Offline**: service worker guarda o app, o robô, a trilha e as fontes escolhidas.
+- Barra inferior com 6 abas: Lista, Agora, Quiz, Extras, Loja e Ajustes.
+
+## Estrutura (resumo)
+
+| Pasta / arquivo | Para que serve |
 |---|---|
-| `index.html` | Página única: telas, abas, modais |
-| `app.min.js` | Lógica do app (lista, quiz, conquistas, trilha, tela de início) |
-| `loja.js` / `loja.min.js` | Lojinha do robô: moedas, acessórios, looks, caixa surpresa, imagem para compartilhar |
-| `robot3d.js` / `robot3d.min.js` | Robô em 3D (fatias, giro ao arrastar) |
-| `robo-extra.js` / `.css` (+ `.min`) | Robô 8.0: animações novas (giro, mortal, pulo, dança, olhar, reverência, curioso, energia) e falas. **Falas: edite a lista `FALAS`** |
-| `quizbot.min.js`, `extras.min.js` | Robô no quiz; extras (compartilhar, lembrete, instalar app) |
-| `style.css`, `loja.css`, `robot3d.css` (+ `.min.css`) | Estilos |
-| `elenco.js` | Elenco de Doomsday: **edite só a lista no topo** |
-| `data.js` | Sons embutidos |
-| `sw.js` | Service worker (offline, trilha e fontes em cache) |
-| `ost-1..6.m4a`, ícones, `og-image.png` | Mídia |
+| `index.html`, `sw.js`, `manifest.webmanifest` | Página única, service worker (offline) e manifesto do PWA |
+| `css/` | Estilos usados pelo site (`css/style.min.css`, `css/loja.min.css`, `css/robot3d.min.css`, `css/robo-extra.min.css`, `css/polimento.css`) |
+| `js/` | Scripts usados pelo site (`js/app.min.js`, `js/loja.min.js`, `js/robot3d.min.js`, `js/data.js`, `js/qr.js`, ...) |
+| `img/` | Ícones, `img/og-image.png` e `img/elenco-doomsday.webp` |
+| `modelo3d/robo.glb` | Modelo do robô 3D |
+| `audio/` | Trilha sonora (`ost-1..6.m4a`) |
+| `fonte/` | Código legível de alguns arquivos (não é carregado pelo site) |
+| `tools/`, `tests/`, `package.json` | Build, conferência automática e teste de fumaça |
+| `.github/workflows/deploy.yml` | Publicação automática no GitHub Pages |
+| `docs/` | Documentação detalhada |
 
-Regra: edite o arquivo **sem** `.min`; o `.min` é gerado.
+O restante da raiz (cópias antigas, `Marvel.html`, `dev-tools.zip`, `ost-7.m4a`, `ost-8.m4a` etc.) **não é usado pelo site**. Veja `docs/ESTRUTURA.md`.
 
-## Fluxo de trabalho
+## Documentação
+
+- [`docs/ESTRUTURA.md`](docs/ESTRUTURA.md): cada arquivo, para que serve e quais são necessários.
+- [`docs/PUBLICACAO.md`](docs/PUBLICACAO.md): como publicar pelo celular, versão do cache, como voltar atrás.
+- [`docs/MANUTENCAO.md`](docs/MANUTENCAO.md): como editar, conferir e testar; cuidados importantes.
+- [`docs/HISTORICO.md`](docs/HISTORICO.md): resumo das etapas já feitas.
+
+## Conferir e testar
 
 ```
-npm install        # uma vez
-npm run build      # gera os .min e carimba uma versão única em index.html e sw.js
-npm test           # abre o site num celular simulado e usa a lojinha
+npm install        # uma vez (terser e clean-css-cli)
+npm run check      # confere caminhos, cache offline, versão e sintaxe (sem navegador)
+npm test           # teste de fumaça no navegador (precisa de Python + Playwright)
 ```
 
-`npm run build` só recompila arquivos cujo fonte existe. `app.js`, `extras.js` e `quizbot.js` hoje não estão no projeto (só os `.min`); se você tiver esses fontes, coloque-os na raiz.
+`npm run build` existe, mas **leia `docs/MANUTENCAO.md` antes de usar**: ele foi escrito para a época em que os arquivos ficavam todos na raiz.
