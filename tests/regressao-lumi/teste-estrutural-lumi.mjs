@@ -1,10 +1,20 @@
 // Uso: node teste-estrutural-lumi.mjs <URL do index.html> <baseline.json> [--gravar]
 // Sem --gravar: compara com o baseline e sai com erro se algo mudou.
+// Codigos de saida: 0 = OK; 1 = DIFERENTES (algum acessorio mudou); 2 = erro de JS na pagina ou numero de itens != 55;
+//   3 = TIMEOUT (o motor 3D da L.U.M.I. nao ficou pronto em 60 s).
+// O service worker e bloqueado de proposito: na primeira visita ele faz a pagina recarregar sozinha (extras.min.js,
+// evento controllerchange), o que derrubava a medicao. Bloquear nao altera o motor nem os acessorios medidos.
 import {chromium} from 'playwright';
 import fs from 'fs';
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
-const URL_=process.argv[2]||'http://localhost:8765/index.html';await p.goto(URL_);await p.waitForTimeout(5000);
+const c=await b.newContext({serviceWorkers:'block'});
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+const URL_=process.argv[2]||'http://localhost:8765/index.html';await p.goto(URL_);
+// Espera pela condicao real de inicializacao: o robo existe em ROBO3D.bots[0], com setItems e os nos usados pelos acessorios.
+const PRONTO=()=>{const o=window.ROBO3D&&ROBO3D.bots&&ROBO3D.bots[0];return !!(o&&typeof o.setItems==='function'&&ROBO3D.ready()&&o.n&&o.n.Cabeca&&o.n.Tronco&&o.n.MaoE&&o.n.OlhoD&&o.n.OlhoE&&Array.isArray(ROBO3D.itens)&&ROBO3D.itens.length===55);};
+try{await p.waitForFunction(PRONTO,null,{timeout:60000,polling:100});}
+catch(e){const d=await p.evaluate(()=>({robo3d:!!window.ROBO3D,ready:window.ROBO3D&&ROBO3D.ready(),bots:window.ROBO3D&&ROBO3D.bots.length,r3dOk:document.documentElement.classList.contains('r3d-ok')})).catch(x=>'pagina indisponivel: '+String(x).slice(0,80));
+ await b.close();console.log('TIMEOUT: o motor 3D da L.U.M.I. nao ficou pronto em 60 s. Diagnostico:',JSON.stringify(d)+(errs.length?(' | Erros JS: '+errs.join(' | ')):''));process.exit(3);}
 const out=await p.evaluate(()=>{
  const bot=ROBO3D.bots[0];const ids=ROBO3D.itens;const res={};
  const fp=(root)=>{let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9],v=0,m=0,tri=0;
