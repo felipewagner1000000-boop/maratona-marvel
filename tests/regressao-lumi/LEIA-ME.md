@@ -65,8 +65,7 @@ maratona/                  <- pasta pai: o Playwright é instalado aqui
    ```
 
    - Resultado esperado: `OK: 55 acessorios identicos ao baseline` (código de saída 0).
-   - Se algum acessório mudou: `DIFERENTES: <ids>` (código de saída 1).
-   - Se houver erro de JavaScript na página ou o número de acessórios não for 55: mensagem `ERROS JS` ou `ESPERADO 55 itens` (código de saída 2).
+   - Os demais resultados estão em "Códigos de saída do teste estrutural", logo abaixo.
 
 4. Ainda na raiz do repositório, confira os arquivos protegidos:
 
@@ -77,13 +76,44 @@ maratona/                  <- pasta pai: o Playwright é instalado aqui
    - Resultado esperado: as 5 linhas terminam em `OK` (código de saída 0).
    - Se algum arquivo mudou, a linha mostra `FAILED` e o código de saída é diferente de 0.
 
-**Atenção: falha por página não pronta (não é diferença de acessório).**
+## Como o teste espera o motor 3D
 
-O teste espera um tempo fixo (5 segundos) depois de abrir a página. Em computador lento ou ocupado, o motor 3D pode não estar pronto e o teste termina com um erro técnico impresso pelo Node, por exemplo `Cannot read properties of undefined (reading 'setItems')` ou `Execution context was destroyed`, também com código de saída 1.
+**Service worker bloqueado.** O teste cria o navegador do Playwright com `serviceWorkers: 'block'`. Na primeira visita, o service worker do site assume o controle da página, o evento `controllerchange` dispara e o site recarrega sozinho (`js/extras.min.js`). Essa recarga podia acontecer no meio da medição. O bloqueio vale só dentro do teste: não muda o site publicado, o motor nem os acessórios medidos.
 
-Isso **não** é o mesmo que `DIFERENTES: ...`. Nesse caso, rode o teste de novo. Só considere que há um problema real se `DIFERENTES: ...` aparecer, ou se a falha técnica se repetir em várias execuções seguidas num computador sem outra carga.
+**Espera pela condição real de inicialização.** O teste verifica a cada 100 ms, por até 60 segundos, se a L.U.M.I. está pronta. A medição começa assim que todas estas condições forem verdadeiras:
 
-Em testes de validação deste LEIA-ME, rodadas seguidas no mesmo computador com renderização por software falharam desse modo em cerca de 40% das vezes e passaram nas demais, sempre com o mesmo resultado quando passaram.
+- `ROBO3D.bots[0]` existe e tem a função `setItems`;
+- `ROBO3D.ready()` retorna verdadeiro;
+- os nós `Cabeca`, `Tronco`, `MaoE`, `OlhoD` e `OlhoE` existem;
+- `ROBO3D.itens` é uma lista (`Array.isArray`) com 55 itens.
+
+**Timeout e diagnóstico.** Se a condição não for atendida em 60 segundos, o teste fecha o navegador, sai com código 3 e mostra uma mensagem como esta:
+
+```text
+TIMEOUT: o motor 3D da L.U.M.I. nao ficou pronto em 60 s. Diagnostico: {"robo3d":false,"r3dOk":false}
+```
+
+| Campo do diagnóstico | Significado |
+|---|---|
+| `robo3d` | Se `window.ROBO3D` existe (o script do motor foi carregado). |
+| `ready` | Resultado de `ROBO3D.ready()` (modelo lido). Não aparece se `ROBO3D` não existir. |
+| `bots` | Quantos robôs foram criados. Não aparece se `ROBO3D` não existir. |
+| `r3dOk` | Se a página marcou o robô 3D como ativo (classe `r3d-ok`). |
+
+Se a página registrou erros de JavaScript, eles aparecem no fim da mensagem, depois de `Erros JS:`. Se nem o diagnóstico puder ser lido, aparece `pagina indisponivel:` seguido do motivo.
+
+## Códigos de saída do teste estrutural
+
+| Código | Significado | Mensagem |
+|---|---|---|
+| 0 | Os 55 acessórios são idênticos ao baseline (ou o baseline foi gravado, com `--gravar`). | `OK: 55 acessorios identicos ao baseline` ou `baseline gravado: <arquivo>` |
+| 1 | Algum acessório mudou. | `DIFERENTES: <ids>` |
+| 2 | O motor ficou pronto e a medição terminou, mas a página registrou erro de JavaScript ou o resultado final não contém 55 chaves (ids de acessórios) distintas. | `ERROS JS: ...` ou `ESPERADO 55 itens, veio <n>` |
+| 3 | A condição de inicialização não foi atendida em 60 segundos: motor ou robô não prontos, nós ausentes ou `ROBO3D.itens` que não é uma lista com 55 itens. | `TIMEOUT: ...` com o diagnóstico |
+
+**Atenção ao código 1:** o Node também sai com código 1 quando o próprio teste não consegue rodar, por exemplo com o servidor do passo 2 desligado, o Playwright não encontrado ou o arquivo de baseline inexistente. Nesses casos aparece um erro técnico do Node, e não `DIFERENTES: ...`. Só `DIFERENTES: ...` indica que um acessório mudou.
+
+**Atenção à contagem de itens:** há duas verificações diferentes. Na inicialização, se `ROBO3D.itens` não for uma lista com 55 itens, o teste termina com código 3. Depois da medição, se o resultado não tiver 55 ids distintos (por exemplo, uma lista de 55 itens com um id repetido), termina com código 2. Os erros de JavaScript são conferidos antes dessa contagem; se impedirem a inicialização, o código é 3, e não 2.
 
 ## Regravar as impressões digitais
 
@@ -162,4 +192,5 @@ A lista completa de critérios de aprovação está em `docs/ROBOS-PLANO.md`, se
 - **Comportamento da Loja:** compra, moedas, missões e backup não são verificados por este kit. Eles são cobertos por `npm test` (teste de fumaça) e pelos critérios manuais do plano.
 - **Movimento dos acessórios animados:** a medida é feita em repouso; o balanço da capa ou das asas, por exemplo, não é exercitado.
 - **Outros arquivos do site:** só os 5 arquivos protegidos têm impressão digital. Mudanças fora dessa lista precisam ser conferidas por `git diff`.
-- **Execução estável:** o teste tem uma espera fixa e pode falhar por página não pronta (veja o aviso em "Como usar"). Uma melhoria do script para esperar o motor ficar pronto exigiria autorização, pois altera o `teste-estrutural-lumi.mjs`.
+- **Service worker e uso offline:** o teste bloqueia o service worker, então não verifica cache, atualização do site nem funcionamento offline.
+- **Computadores muito lentos:** o limite de 60 segundos é fixo. Se o motor demorar mais que isso, o teste termina com código 3 mesmo sem haver defeito.
