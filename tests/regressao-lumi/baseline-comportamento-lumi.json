@@ -1,0 +1,1036 @@
+{
+ "motor_sha256": "cf33e2ce8e63508f597da1a1eaa626f252c2f3adcefd3a02c198f22a5150bfc4",
+ "navegador": "158.0.8127.107",
+ "cenarios": {
+  "emocao:happy": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "54719c4bf547fc02",
+   "rosto": "d49a3397d174b219",
+   "desenho": "7b529d7e188e92cc"
+  },
+  "emocao:neutral": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "neutral"
+   ],
+   "corpo": "e7fedc3865405f37",
+   "rosto": "0506b67525831013",
+   "desenho": "40988db25d277ad1"
+  },
+  "emocao:joy": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "joy"
+   ],
+   "corpo": "d9d91cd153742ed7",
+   "rosto": "96539014504b7501",
+   "desenho": "e6f1f47294bd4855"
+  },
+  "emocao:laugh": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "laugh"
+   ],
+   "corpo": "6827ad16cab6bd6d",
+   "rosto": "08a2495fc3a198ed",
+   "desenho": "ad0c1a37d0539136"
+  },
+  "emocao:excited": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "excited"
+   ],
+   "corpo": "4104967d279b71eb",
+   "rosto": "bf72dae32b789389",
+   "desenho": "5c9236c1c22c1534"
+  },
+  "emocao:surprised": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "surprised"
+   ],
+   "corpo": "ade8066c27759839",
+   "rosto": "efe4f6457ee450d5",
+   "desenho": "d2a6f8c21fd1f388"
+  },
+  "emocao:angry": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "angry"
+   ],
+   "corpo": "e4809361ce3c97f3",
+   "rosto": "9980b201535d86a6",
+   "desenho": "90293c85dc814205"
+  },
+  "emocao:sad": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "sad"
+   ],
+   "corpo": "d32e12d5b6cfd700",
+   "rosto": "228a0406b4673c04",
+   "desenho": "bb8bc980d818e8b6"
+  },
+  "emocao:sleepy": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "sleepy"
+   ],
+   "corpo": "a980440a2ea48aa9",
+   "rosto": "9da83b1b9edbecfa",
+   "desenho": "573c304b27a52fd2"
+  },
+  "emocao:love": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "love"
+   ],
+   "corpo": "d2242be1107637a4",
+   "rosto": "a3bf513f4e6534e8",
+   "desenho": "4a8a89aae4184fb7"
+  },
+  "emocao:bliss": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "bliss"
+   ],
+   "corpo": "965ac9e32ef999d8",
+   "rosto": "ac3233d68c4e48c9",
+   "desenho": "8f68f1396c04253e"
+  },
+  "emocao:wink": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "wink"
+   ],
+   "corpo": "fc6cbd930dfc5190",
+   "rosto": "e3c0afc2a3451380",
+   "desenho": "809bb1e4ad67cf7d"
+  },
+  "emocao:dizzy": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "dizzy"
+   ],
+   "corpo": "e02fc61c6e5cb9c4",
+   "rosto": "724f6d88a4e7ccdf",
+   "desenho": "308b53b9a60666e5"
+  },
+  "emocao:thinking": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "thinking"
+   ],
+   "corpo": "5c625f5bf5155459",
+   "rosto": "31e8e8bbd270e035",
+   "desenho": "51d601e91bcdc5f9"
+  },
+  "emocao:smug": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "smug"
+   ],
+   "corpo": "efa6ac25495ac6cf",
+   "rosto": "4fd970a5c864e82a",
+   "desenho": "8e8f5b78a8d7acae"
+  },
+  "emocao:scared": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "scared"
+   ],
+   "corpo": "b690ea271bb6f9e9",
+   "rosto": "d13df26bcb109508",
+   "desenho": "25bea600f9ad7c5b"
+  },
+  "emocao:shy": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "shy"
+   ],
+   "corpo": "bf55b96a3974cdad",
+   "rosto": "04e4d44149fe268e",
+   "desenho": "db995c400aaab8bd"
+  },
+  "emocao:yawn": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "yawn"
+   ],
+   "corpo": "15eac6c8c3fe7c02",
+   "rosto": "327cba61dfb6c18a",
+   "desenho": "7c159343d9719123"
+  },
+  "emocao:worried": {
+   "quadros": 45,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "worried"
+   ],
+   "corpo": "5e4dc6d9ad896359",
+   "rosto": "4e4263bb7973a70e",
+   "desenho": "f26d3e6b30bf1d8a"
+  },
+  "movimento:jump": {
+   "quadros": 75,
+   "movimentos": [
+    "jump",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "3a42cd8e02d264b5",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:spin": {
+   "quadros": 75,
+   "movimentos": [
+    "spin",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "816b1b0d6ffb49f0",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:flip": {
+   "quadros": 75,
+   "movimentos": [
+    "flip",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "d28493f131f346d1",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:dance": {
+   "quadros": 75,
+   "movimentos": [
+    "dance",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "7d66e3a02235b66e",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:look": {
+   "quadros": 75,
+   "movimentos": [
+    "look",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "8cd7ce06175026c1",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "0162d0b164e48c49"
+  },
+  "movimento:bow": {
+   "quadros": 75,
+   "movimentos": [
+    "bow",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "93793a8fe5257e09",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:curious": {
+   "quadros": 75,
+   "movimentos": [
+    "curious",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "5053379faf5ac6b3",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:pulse": {
+   "quadros": 75,
+   "movimentos": [
+    "pulse",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "4efa151a808b3d83",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:wave": {
+   "quadros": 75,
+   "movimentos": [
+    "wave",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "f159a13cce4c5487",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:yawn": {
+   "quadros": 75,
+   "movimentos": [
+    "yawn",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "fea32101891dbe17",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "c607fa7d926877a8"
+  },
+  "movimento:peek": {
+   "quadros": 75,
+   "movimentos": [
+    "peek",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "16334cdc76c49577",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:wiggle": {
+   "quadros": 75,
+   "movimentos": [
+    "wiggle",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "746eb338557b6ae2",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:startle": {
+   "quadros": 75,
+   "movimentos": [
+    "startle",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "2189963509056c76",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "movimento:giggle": {
+   "quadros": 75,
+   "movimentos": [
+    "giggle",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "ce7bf7a10f249da9",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "classe:hop": {
+   "quadros": 54,
+   "movimentos": [
+    "jump",
+    null
+   ],
+   "emocoes": [
+    "surprised",
+    "joy",
+    "happy"
+   ],
+   "corpo": "27dcb81793fb0f41",
+   "rosto": "b3844b73758ce52c",
+   "desenho": "1dbaa81002ea50cf"
+  },
+  "classe:r8-jump": {
+   "quadros": 54,
+   "movimentos": [
+    "jump",
+    null
+   ],
+   "emocoes": [
+    "joy",
+    "happy"
+   ],
+   "corpo": "4aba30ea19275e10",
+   "rosto": "1a25621079e34b9a",
+   "desenho": "672c0ec1a6505489"
+  },
+  "classe:r8-spin": {
+   "quadros": 60,
+   "movimentos": [
+    "spin",
+    null
+   ],
+   "emocoes": [
+    "joy",
+    "dizzy"
+   ],
+   "corpo": "d33e2b0a9c936929",
+   "rosto": "0e7baa7d2bd8f5ec",
+   "desenho": "daef1d2d5ec39a66"
+  },
+  "classe:r8-flip": {
+   "quadros": 56,
+   "movimentos": [
+    "flip",
+    null
+   ],
+   "emocoes": [
+    "excited",
+    "dizzy"
+   ],
+   "corpo": "494b25e1d96c6368",
+   "rosto": "4ac13d79623bfbdb",
+   "desenho": "9bb580fa3bc5f9d0"
+  },
+  "classe:r8-dance": {
+   "quadros": 114,
+   "movimentos": [
+    "dance",
+    null
+   ],
+   "emocoes": [
+    "excited",
+    "happy"
+   ],
+   "corpo": "d7dff6cb86de17d9",
+   "rosto": "e9967669b58ffd5d",
+   "desenho": "109ca3d7ef07e917"
+  },
+  "classe:party": {
+   "quadros": 114,
+   "movimentos": [
+    "dance",
+    null
+   ],
+   "emocoes": [
+    "excited",
+    "happy"
+   ],
+   "corpo": "d7dff6cb86de17d9",
+   "rosto": "e9967669b58ffd5d",
+   "desenho": "109ca3d7ef07e917"
+  },
+  "classe:rcel": {
+   "quadros": 114,
+   "movimentos": [
+    "dance",
+    null
+   ],
+   "emocoes": [
+    "excited",
+    "happy"
+   ],
+   "corpo": "d7dff6cb86de17d9",
+   "rosto": "e9967669b58ffd5d",
+   "desenho": "109ca3d7ef07e917"
+  },
+  "classe:beat": {
+   "quadros": 114,
+   "movimentos": [
+    "dance",
+    null
+   ],
+   "emocoes": [
+    "excited",
+    "happy"
+   ],
+   "corpo": "d7dff6cb86de17d9",
+   "rosto": "e9967669b58ffd5d",
+   "desenho": "109ca3d7ef07e917"
+  },
+  "classe:pz-dan": {
+   "quadros": 102,
+   "movimentos": [
+    "dance",
+    null
+   ],
+   "emocoes": [
+    "excited"
+   ],
+   "corpo": "f616c9bda77fdb95",
+   "rosto": "ee20be7bf5529ed3",
+   "desenho": "cfac7b129b3beaa0"
+  },
+  "classe:r8-look": {
+   "quadros": 93,
+   "movimentos": [
+    "look",
+    null
+   ],
+   "emocoes": [
+    "neutral",
+    "happy"
+   ],
+   "corpo": "2753b1df02b97866",
+   "rosto": "8086e3c8c994a809",
+   "desenho": "ed3474f7bfb7b067"
+  },
+  "classe:pz-look": {
+   "quadros": 111,
+   "movimentos": [
+    "look",
+    null
+   ],
+   "emocoes": [
+    "neutral"
+   ],
+   "corpo": "77457b21516e4b8a",
+   "rosto": "cb74c8586be4ecf1",
+   "desenho": "b846a7e70ea5d72a"
+  },
+  "classe:r8-bow": {
+   "quadros": 69,
+   "movimentos": [
+    "bow",
+    null
+   ],
+   "emocoes": [
+    "bliss",
+    "happy"
+   ],
+   "corpo": "cf6408267cf6fb50",
+   "rosto": "68c1159f7d8b3d17",
+   "desenho": "79015a437a16855c"
+  },
+  "classe:r8-curious": {
+   "quadros": 81,
+   "movimentos": [
+    "curious",
+    null
+   ],
+   "emocoes": [
+    "thinking",
+    "happy"
+   ],
+   "corpo": "6807cef5aece0e1e",
+   "rosto": "244e541f993cb7ca",
+   "desenho": "ac1df8dcc391f400"
+  },
+  "classe:r8-pulse": {
+   "quadros": 99,
+   "movimentos": [
+    "pulse",
+    null
+   ],
+   "emocoes": [
+    "surprised",
+    "excited",
+    "happy"
+   ],
+   "corpo": "58b1907bdf99f2a8",
+   "rosto": "260006dd2adf0d61",
+   "desenho": "b65ef4aef3c86c72"
+  },
+  "classe:wave": {
+   "quadros": 93,
+   "movimentos": [
+    "wave",
+    null
+   ],
+   "emocoes": [
+    "joy",
+    "happy"
+   ],
+   "corpo": "4c8f10a465003488",
+   "rosto": "a72689d408b0ac28",
+   "desenho": "e852e3cbb7963f7a"
+  },
+  "classe:wk": {
+   "quadros": 93,
+   "movimentos": [
+    "wave",
+    null
+   ],
+   "emocoes": [
+    "joy",
+    "happy"
+   ],
+   "corpo": "4c8f10a465003488",
+   "rosto": "a72689d408b0ac28",
+   "desenho": "e852e3cbb7963f7a"
+  },
+  "classe:ryawn": {
+   "quadros": 81,
+   "movimentos": [
+    "yawn",
+    null
+   ],
+   "emocoes": [
+    "yawn",
+    "happy"
+   ],
+   "corpo": "27f484f3c8b62280",
+   "rosto": "c7b2fb1858dc3737",
+   "desenho": "6403e642b7456524"
+  },
+  "classe:peek": {
+   "quadros": 75,
+   "movimentos": [
+    "peek",
+    null
+   ],
+   "emocoes": [
+    "thinking",
+    "happy"
+   ],
+   "corpo": "58abb5a29bb7cd0e",
+   "rosto": "c0102934900bc63d",
+   "desenho": "91a308eb55a9902e"
+  },
+  "classe:pz-sur": {
+   "quadros": 45,
+   "movimentos": [
+    "startle",
+    null
+   ],
+   "emocoes": [
+    "surprised"
+   ],
+   "corpo": "a4515a21edc26697",
+   "rosto": "efe4f6457ee450d5",
+   "desenho": "d2a6f8c21fd1f388"
+  },
+  "classe:pz-tick": {
+   "quadros": 90,
+   "movimentos": [
+    "giggle",
+    null
+   ],
+   "emocoes": [
+    "laugh"
+   ],
+   "corpo": "b5040c686c364366",
+   "rosto": "8b90b31afe6994e4",
+   "desenho": "e9e274b165e00fd2"
+  },
+  "classe:r6-diz": {
+   "quadros": 81,
+   "movimentos": [
+    "dizzy",
+    null
+   ],
+   "emocoes": [
+    "dizzy"
+   ],
+   "corpo": "fea948df16061253",
+   "rosto": "40ccb4fdec49258b",
+   "desenho": "216b1fe0743450f1"
+  },
+  "classe:r6-shake": {
+   "quadros": 51,
+   "movimentos": [
+    "wiggle",
+    null
+   ],
+   "emocoes": [
+    "worried",
+    "happy"
+   ],
+   "corpo": "2b99c8ecd4563c33",
+   "rosto": "adc828a9af867f26",
+   "desenho": "4db2f2361f2514f1"
+  },
+  "classe:r5-x": {
+   "quadros": 51,
+   "movimentos": [
+    "wiggle",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "bd117a2f0f70ee03",
+   "rosto": "5e7f4d460b30bff5",
+   "desenho": "11ce6892d0f23921"
+  },
+  "classe:r6-x": {
+   "quadros": 51,
+   "movimentos": [
+    "wiggle",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "bd117a2f0f70ee03",
+   "rosto": "5e7f4d460b30bff5",
+   "desenho": "11ce6892d0f23921"
+  },
+  "classe:r7-x": {
+   "quadros": 51,
+   "movimentos": [
+    "wiggle",
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "bd117a2f0f70ee03",
+   "rosto": "5e7f4d460b30bff5",
+   "desenho": "11ce6892d0f23921"
+  },
+  "classe-emocao:pz-shy": {
+   "quadros": 30,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "shy"
+   ],
+   "corpo": "c6f00eb9cf32232d",
+   "rosto": "40d158afddb2b61b",
+   "desenho": "6a87e8a9c01e4830"
+  },
+  "classe-emocao:pz-wink": {
+   "quadros": 30,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "wink"
+   ],
+   "corpo": "4dc626243b8572a8",
+   "rosto": "748ab5521401b75c",
+   "desenho": "9dafb84248e65527"
+  },
+  "classe-emocao:pz-love": {
+   "quadros": 30,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "love"
+   ],
+   "corpo": "3d43e5649baa14c7",
+   "rosto": "dd1fe4396f666b04",
+   "desenho": "3d85b63629a87d18"
+  },
+  "classe-emocao:pz-pet": {
+   "quadros": 30,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "bliss"
+   ],
+   "corpo": "0a405487532dfd60",
+   "rosto": "923b4a11ee5ae5bc",
+   "desenho": "47ae6e6a0e10a8b2"
+  },
+  "classe-emocao:pz-thk": {
+   "quadros": 30,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "thinking"
+   ],
+   "corpo": "c22eb90b3fbad768",
+   "rosto": "46c33ba3d1b83ea8",
+   "desenho": "800d8d19fc520ef7"
+  },
+  "mao-repouso:escudo": {
+   "quadros": 60,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "beba474084365f5d",
+   "rosto": "319899ac9e63b4d6",
+   "desenho": "2489e6fbbc542f27"
+  },
+  "mao-gatilho:escudo": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "82c7a52709a2dce7",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "b214352592b92b63"
+  },
+  "mao-remover:escudo": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "7a78171062b38073",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "b214352592b92b63"
+  },
+  "mao-repouso:martelo": {
+   "quadros": 60,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "bebfbce9195a04f2",
+   "rosto": "319899ac9e63b4d6",
+   "desenho": "dd33de7706e9fdd6"
+  },
+  "mao-gatilho:martelo": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "84f38cfc4c9db0ef",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "77a20ab91a8dae45"
+  },
+  "mao-remover:martelo": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "775f180ea4158d84",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "bcf238fdaa5e320b"
+  },
+  "mao-repouso:espada": {
+   "quadros": 60,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "9884d08768425a82",
+   "rosto": "319899ac9e63b4d6",
+   "desenho": "2489e6fbbc542f27"
+  },
+  "mao-gatilho:espada": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "6a9ba5514f1cffda",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "7bc0f1c50713531a"
+  },
+  "mao-remover:espada": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "a13a6e2ea5737a3a",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "b214352592b92b63"
+  },
+  "mao-repouso:varinha": {
+   "quadros": 60,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "b527ef90f5c92d4f",
+   "rosto": "319899ac9e63b4d6",
+   "desenho": "364f2a754551e714"
+  },
+  "mao-gatilho:varinha": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "57cf47a2b7e431ed",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "1c8427e4224b5418"
+  },
+  "mao-remover:varinha": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "20d9712ee3a14ba2",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "1c8427e4224b5418"
+  },
+  "mao-repouso:manopla": {
+   "quadros": 60,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "737ef010c3bbad74",
+   "rosto": "319899ac9e63b4d6",
+   "desenho": "ebbfd1cc8ce31bc2"
+  },
+  "mao-gatilho:manopla": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "54144a66022845c4",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "cf3466af4c886833"
+  },
+  "mao-remover:manopla": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "1d36a5c507b04a69",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "cf3466af4c886833"
+  },
+  "controle:sem-nada-60": {
+   "quadros": 60,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "2b09f81ad9d32bf7",
+   "rosto": "319899ac9e63b4d6",
+   "desenho": "2489e6fbbc542f27"
+  },
+  "controle:sem-nada-75": {
+   "quadros": 75,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "2f565ccd37428789",
+   "rosto": "9aa3ca42d5727d0e",
+   "desenho": "ee7fc9fe3b0beae0"
+  },
+  "controle:sem-nada-90": {
+   "quadros": 90,
+   "movimentos": [
+    null
+   ],
+   "emocoes": [
+    "happy"
+   ],
+   "corpo": "3e50d2c121001602",
+   "rosto": "355e6b6f2da9e9bc",
+   "desenho": "b214352592b92b63"
+  }
+ }
+}
